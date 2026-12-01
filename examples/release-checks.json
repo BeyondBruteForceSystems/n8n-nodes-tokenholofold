@@ -1,0 +1,124 @@
+{
+  "name": "TokenHoloFold community connector evaluation",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "9d8e47f9-8e12-4d6f-b71f-e721823b646a",
+      "name": "Run trial",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "check",
+        "source": "original",
+        "jobId": "={{ 'demo-' + $execution.id + '-original' }}"
+      },
+      "id": "f129fe17-8c6d-4499-91dd-4c44a64bcb65",
+      "name": "Verify original",
+      "type": "n8n-nodes-tokenholofold.tokenHoloFold",
+      "typeVersion": 1,
+      "position": [
+        230,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "check",
+        "source": "revised",
+        "jobId": "={{ 'demo-' + $execution.id + '-revised' }}"
+      },
+      "id": "a61d6c77-1ace-4f49-8593-952072bb91a5",
+      "name": "Verify revised release",
+      "type": "n8n-nodes-tokenholofold.tokenHoloFold",
+      "typeVersion": 1,
+      "position": [
+        460,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "check",
+        "source": "withdrawn",
+        "jobId": "={{ 'demo-' + $execution.id + '-withdrawn' }}"
+      },
+      "id": "025910df-ce9c-446d-bcf7-fe6eebd7fc18",
+      "name": "Check withdrawn permission",
+      "type": "n8n-nodes-tokenholofold.tokenHoloFold",
+      "typeVersion": 1,
+      "position": [
+        690,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "statement"
+      },
+      "id": "4f7e653b-fcd6-4a04-ab10-4505b26063fe",
+      "name": "Read trial statement",
+      "type": "n8n-nodes-tokenholofold.tokenHoloFold",
+      "typeVersion": 1,
+      "position": [
+        920,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run trial": {
+      "main": [
+        [
+          {
+            "node": "Verify original",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify original": {
+      "main": [
+        [
+          {
+            "node": "Verify revised release",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify revised release": {
+      "main": [
+        [
+          {
+            "node": "Check withdrawn permission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check withdrawn permission": {
+      "main": [
+        [
+          {
+            "node": "Read trial statement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

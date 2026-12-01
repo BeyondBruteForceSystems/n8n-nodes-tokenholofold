@@ -1,0 +1,19 @@
+name: External reviewer smoke test
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  reviewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pull the pinned n8n release
+        run: docker pull n8nio/n8n@sha256:928aece384343f401b41254deb749773ac0eae50a2b9cbd54b130833746d0894
+      - name: Install the packed connector and execute against the external pilot
+        env:
+          THF_QA_SESSION: ${{ secrets.THF_QA_SESSION }}
+          THF_QA_PACKAGE: ${{ secrets.THF_QA_PACKAGE }}
+        run: python3 scripts/reviewer-smoke.py
